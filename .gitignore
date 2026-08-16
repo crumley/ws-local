@@ -1,0 +1,7 @@
+# Contained checkouts and scratch are the world the record describes, not the record.
+/repos/
+/worktrees/
+/workdirs/
+/.ward/tmp/
+/.ward/store.lock
+/.ward/telemetry/
