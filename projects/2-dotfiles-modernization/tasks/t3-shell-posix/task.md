@@ -6,7 +6,7 @@ state: active
 floor: 2
 purpose: Modernize bash and POSIX home dotfiles as a cross-platform fallback
 prs: 
-  []
+  - https://github.com/crumley/dotfiles/pull/4
 openedAt: 2026-08-16T21:14:50.581Z
 ---
 
