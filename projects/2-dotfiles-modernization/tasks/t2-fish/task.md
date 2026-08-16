@@ -6,7 +6,7 @@ state: active
 floor: 2
 purpose: Restructure and modernize fish shell config for portability
 prs: 
-  []
+  - https://github.com/crumley/dotfiles/pull/7
 openedAt: 2026-08-16T21:14:50.501Z
 ---
 
