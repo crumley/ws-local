@@ -6,7 +6,7 @@ state: active
 floor: 2
 purpose: "Make tmux, tmuxinator, and ghostty configs portable and current"
 prs: 
-  []
+  - https://github.com/crumley/dotfiles/pull/6
 openedAt: 2026-08-16T21:14:50.745Z
 ---
 
