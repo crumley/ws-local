@@ -6,7 +6,7 @@ state: active
 floor: 2
 purpose: "Curate the Brewfile down to intentional, current packages"
 prs: 
-  []
+  - https://github.com/crumley/dotfiles/pull/8
 openedAt: 2026-08-16T21:14:50.906Z
 ---
 
