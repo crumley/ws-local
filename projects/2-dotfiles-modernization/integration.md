@@ -18,13 +18,25 @@ Nine PRs against `crumley/dotfiles`, all draft, none merged.
 | #9 | `tool-configs` | t6 | eleven small configs |
 | #10 | `installer` | t1 | `install.sh`, `upgrade.sh`, `lib/`, `macos/` |
 | #11 | `ci` | t8 | GitHub Actions + `test/` |
-| — | `docs` | t9 | in flight |
+| #12 | `docs` | t9 | `README.md`, `AGENTS.md` (+ `CLAUDE.md` symlink) |
 
 ## Conflict state: clean
 
-Verified by merging all eight sequentially into a scratch tree
-(`shell-posix git terminal fish brewfile tool-configs installer ci`). **No conflicts.**
-Pairwise `git merge-tree` of `installer` against each other branch is also clean.
+Verified twice by merging all branches sequentially into a scratch tree — once at eight
+branches, and again at nine after six of them took follow-up commits. **No conflicts either
+time.** Pairwise `git merge-tree` of `installer` against each other branch is also clean.
+
+End-state checks on the nine-branch merge:
+
+- `./install.sh --list` → 19 packages on Darwin, including `starship`
+- `RIPGREP_CONFIG_PATH` set in both `fish/…/conf.d/20-env.fish` and `home/.profile`, each
+  guarded on the rc file existing (an unguarded export makes `rg` print to stderr on *every*
+  invocation when the file is absent — the normal state mid-install)
+- `claude/.claude/settings.json` carries `attribution: {commit:"", pr:"", sessionUrl:false}`,
+  validated against the published JSON Schema with four negative controls
+- `CLAUDE.md` → `AGENTS.md`, a relative symlink that survives a fresh clone
+- zero `mathiasbynens` references left in `README.md`
+- `./test/run.sh lint syntax` → **55 passed, 0 failed**
 
 The one structural risk was t1's directory renames — `git/.bin` → `git/bin` and
 `rclone/.bin` → `rclone/bin`, made because as dotdirs neither was ever on `$PATH`, so
@@ -81,3 +93,22 @@ Recorded because the brief was wrong in ways worth remembering:
 - **The old Brewfile was not installable**: `tap "shopify/private"` no longer resolves, plus
   twelve formulae and casks since disabled or removed upstream. That is almost certainly why
   `brew bundle` was commented out in `install.sh`.
+- **`home/.profile` was not empty.** The brief called it "empty (0 bytes)" because `wc -l`
+  reported 0 — it is one line with no trailing newline, holding a malformed
+  `eval \$($(brew --prefix)/bin/brew shellenv)` whose escaped `$` leaves a bare `(`. dash aborts
+  the login shell on it (`rc=2`); macOS's `sh` is bash-in-sh-mode and only warns. So POSIX login
+  shells have been broken on Linux, invisibly from macOS. This is also what t8's CI caught, and
+  why its two suppressions become stale the moment #4 lands.
+- **Adopting `AGENTS.md` was free.** The brief warned it "changes what the installer links";
+  it does not — `dotfiles_all_packages()` iterates `"$DOTFILES_REPO"/*/`, directories only, so
+  root-level markdown has never been a stow package.
+
+## Operational lesson: the scratchpad is fleet-shared
+
+Three separate agents wrote PR bodies to the same generic scratch filename and raced each other.
+One published another task's body onto its PR; the `gh pr edit` exited 0 and returned a valid
+URL, so there was nothing to notice. Two others caught it only because they asserted on content
+anchors before publishing.
+
+For future fan-out: task-unique scratch filenames, and verify published output by content, never
+by exit code. `gh pr view --json body` is the source of truth for a PR body, not a local file.
