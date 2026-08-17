@@ -6,7 +6,7 @@ state: active
 floor: 2
 purpose: Rewrite README and refresh repo agent guidance
 prs: 
-  []
+  - https://github.com/crumley/dotfiles/pull/12
 openedAt: 2026-08-16T21:14:51.070Z
 ---
 
