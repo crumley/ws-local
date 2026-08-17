@@ -6,7 +6,7 @@ state: active
 floor: 2
 purpose: "Rewrite install.sh: idempotent, cross-platform, takeover of pre-existing files"
 prs: 
-  []
+  - https://github.com/crumley/dotfiles/pull/10
 openedAt: 2026-08-16T21:14:50.417Z
 ---
 
