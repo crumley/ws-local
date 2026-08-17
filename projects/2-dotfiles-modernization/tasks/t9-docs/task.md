@@ -2,7 +2,7 @@
 type: task
 code: t9
 slug: docs
-state: paused
+state: active
 floor: 2
 purpose: Rewrite README and refresh repo agent guidance
 prs: 
