@@ -6,7 +6,7 @@ state: active
 floor: 2
 purpose: "Add CI validation for shell syntax, stow, and Linux install"
 prs: 
-  []
+  - https://github.com/crumley/dotfiles/pull/11
 openedAt: 2026-08-16T21:14:50.989Z
 ---
 
