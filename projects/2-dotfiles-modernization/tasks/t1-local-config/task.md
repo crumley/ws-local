@@ -1,0 +1,13 @@
+---
+type: task
+code: t1
+slug: local-config
+state: active
+floor: 2
+purpose: Replace the host-config indirection with an untracked local drop-in; refresh mise versions
+prs: 
+  []
+openedAt: 2026-08-18T00:37:16.648Z
+---
+
+The `local-config` task, addressed by its bare code `t1` while open. Its worktree and session records nest beside this document; its status is stored here, at the leaf.
