@@ -1,0 +1,13 @@
+---
+type: task
+code: t3
+slug: claude-pushnotif
+state: active
+floor: 2
+purpose: Track the agentPushNotifEnabled preference in claude settings
+prs: 
+  []
+openedAt: 2026-08-18T02:20:58.463Z
+---
+
+The `claude-pushnotif` task, addressed by its bare code `t3` while open. Its worktree and session records nest beside this document; its status is stored here, at the leaf.
