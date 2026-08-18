@@ -6,7 +6,7 @@ state: active
 floor: 2
 purpose: Replace the host-config indirection with an untracked local drop-in; refresh mise versions
 prs: 
-  []
+  - https://github.com/crumley/dotfiles/pull/14
 openedAt: 2026-08-18T00:37:16.648Z
 ---
 
