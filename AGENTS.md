@@ -24,6 +24,10 @@ operated with the `ward` CLI and tracked in git.
 
 ## Operating here
 
+- Run `./setup.sh` on a machine that has this workspace and a working `ward` and nothing
+  else: it installs the prerequisites (stow, gh, and Homebrew on macOS), restores the
+  repos and worktrees the record describes, and links the dotfiles into `$HOME`. It is
+  idempotent — a second run changes nothing. `./setup.sh --help` says what else it takes.
 - Run `ward doctor` to check machine preconditions and the record's integrity.
 - Records are markdown with typed front matter — read them directly; that is what they are for.
 - Standing inside a task's worktree, task-addressed verbs need no code — Ward derives the task
