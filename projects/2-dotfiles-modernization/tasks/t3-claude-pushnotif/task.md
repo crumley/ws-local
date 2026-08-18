@@ -6,7 +6,7 @@ state: active
 floor: 2
 purpose: Track the agentPushNotifEnabled preference in claude settings
 prs: 
-  []
+  - https://github.com/crumley/dotfiles/pull/16
 openedAt: 2026-08-18T02:20:58.463Z
 ---
 
