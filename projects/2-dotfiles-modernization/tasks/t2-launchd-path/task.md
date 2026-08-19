@@ -6,7 +6,7 @@ state: active
 floor: 2
 purpose: Give macOS GUI applications a Homebrew-aware launchd PATH so portable commands can resolve fish
 prs: 
-  []
+  - https://github.com/crumley/dotfiles/pull/19
 openedAt: 2026-08-19T18:25:51.705Z
 ---
 
