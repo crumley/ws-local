@@ -6,7 +6,7 @@ state: active
 floor: 2
 purpose: Raise Starship command timeout for cold Git status in large repositories
 prs: 
-  []
+  - https://github.com/crumley/dotfiles/pull/18
 openedAt: 2026-08-19T17:41:44.075Z
 ---
 
