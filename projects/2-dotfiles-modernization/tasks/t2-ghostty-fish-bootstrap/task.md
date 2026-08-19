@@ -6,7 +6,7 @@ state: active
 floor: 2
 purpose: Replace ineffective launchd PATH setup with a portable Ghostty login bootstrap and preserve fish integration through tmux
 prs: 
-  []
+  - https://github.com/crumley/dotfiles/pull/20
 openedAt: 2026-08-19T19:17:52.832Z
 ---
 
